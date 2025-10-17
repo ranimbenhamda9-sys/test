@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Usines{% endblock %}
+
+{% block body %}
+<h1>Liste Usine Ranim Ben Hamda</h1>
+
+<p><a href="{{ path('app_usine_ben_hamda_ranim_add') }}">Ajouter une usine</a></p>
+
+{% if usines is not empty %}
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Nombre total</th>
+            <th>Date de production</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+        {% for usine in usines %}
+            <tr>
+                <td>{{ usine.id }}</td>
+                <td>{{ usine.nom }}</td>
+                <td>{{ usine.nbrtotal }}</td>
+                <td>{{ usine.dateProduction ? usine.dateProduction|date('d/m/Y') : 'Non spécifiée' }}</td>
+                <td>{{ usine.statut ? 'Oui' : 'Non' }}</td>
+                <td>
+                    <a href="{{ path('app_usine_ben_hamda_ranim_details', {'id': usine.id}) }}">Details</a> |
+                    <a href="{{ path('app_usine_ben_hamda_ranim_edit', {'id': usine.id}) }}">Edit</a> |
+                    <a href="{{ path('app_usine_ben_hamda_ranim_delete', {'id': usine.id}) }}" onclick="return confirm('Supprimer cette usine ?');">Delete</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>Aucune usine trouvée.</p>
+{% endif %}
+
+<p>Total des usines : {{ usines|length }}</p>
+{% endblock %}

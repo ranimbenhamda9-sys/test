@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails Usine{% endblock %}
+
+{% block body %}
+<h1>Détails de l'usine</h1>
+
+{% if usine is not null %}
+    <p>ID : {{ usine.id }}</p>
+    <p>Nom : {{ usine.nom }}</p>
+    <p>Nombre total : {{ usine.nbrtotal }}</p>
+    <p>Date de production : {{ usine.dateProduction ? usine.dateProduction|date('d/m/Y') : 'Non spécifiée' }}</p>
+    <p>Statut : {{ usine.statut ? 'Oui' : 'Non' }}</p>
+{% else %}
+    <p>Usine introuvable.</p>
+{% endif %}
+
+<p><a href="{{ path('app_usine_ben_hamda_ranim_list') }}">Retour à la liste</a></p>
+{% endblock %}
+
+

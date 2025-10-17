@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier Usine{% endblock %}
+
+{% block body %}
+<h1>Modifier l'usine</h1>
+
+{{ form_start(form) }}
+    {{ form_row(form.nom) }}
+    {{ form_row(form.nbrtotal) }}
+    {{ form_row(form.dateProduction) }}
+    {{ form_row(form.statut) }}
+    <button>Enregistrer</button>
+{{ form_end(form) }}
+
+<p><a href="{{ path('app_usine_ben_hamda_ranim_list') }}">Retour à la liste</a></p>
+{% endblock %}
+
+

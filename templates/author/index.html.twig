@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des auteurs{% endblock %}
+
+{% block body %}
+<h1>Liste des auteurs</h1>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Nom d'utilisateur</th>
+        <th>Email</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for author in authors %}
+        <tr>
+            <td>{{ author.id }}</td>
+            <td>{{ author.username }}</td>
+            <td>{{ author.email }}</td>
+            <td>
+                <a href="{{ path('app_author_edit', {'id': author.id}) }}">Edit</a> |
+                <a href="{{ path('app_author_delete', {'id': author.id}) }}" 
+                   onclick="return confirm('Voulez-vous vraiment supprimer cet auteur ?');">
+                   Delete
+                </a>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="4">Aucun auteur trouvé</td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}

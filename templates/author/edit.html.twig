@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un Auteur{% endblock %}
+
+{% block body %}
+<h2>✏️ Modifier l’auteur : {{ author.username }}</h2>
+
+{{ form_start(form) }}
+    {{ form_row(form.username) }}
+    {{ form_row(form.email) }}
+    <button class="btn btn-success">💾 Enregistrer les modifications</button>
+    <a href="{{ path('app_author_list') }}" class="btn btn-secondary">↩ Retour</a>
+{{ form_end(form) }}
+{% endblock %}
